@@ -1,0 +1,9 @@
+/** Shrinks a photo so it fits in browser storage. */
+export async function shrink(f: File, max = 560): Promise<string> {
+  const b = await createImageBitmap(f), k = Math.min(1, max / Math.max(b.width, b.height)), c = document.createElement('canvas');
+  c.width = b.width * k; c.height = b.height * k; c.getContext('2d')!.drawImage(b, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', .6);
+}
+const svg = (s: string) => 'data:image/svg+xml,' + encodeURIComponent(s);
+/** Sample pictures, so the demo works without a camera. */
+export const samplePaper = (title: string, reg: string) => svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><rect width="320" height="210" rx="10" fill="#F4EFDF"/><rect width="320" height="38" rx="10" fill="#23508E"/><text x="14" y="25" font-family="Arial" font-size="15" font-weight="700" fill="#fff">${title}</text><text x="14" y="70" font-family="Arial" font-size="20" font-weight="700" fill="#222">${reg}</text>${[92, 112, 132, 152].map((y, i) => `<rect x="14" y="${y}" width="${[170, 130, 180, 110][i]}" height="8" rx="4" fill="#B8AF95"/>`).join('')}<rect x="232" y="60" width="70" height="84" rx="6" fill="#D5CCB0"/><text x="160" y="195" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#B5442E">SAMPLE FOR DEMO</text></svg>`);
+export const sampleGoods = () => svg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><rect width="320" height="210" fill="#CFE0EE"/><rect y="150" width="320" height="60" fill="#A89B86"/>${[[60, 110], [115, 110], [170, 110], [225, 110], [88, 66], [143, 66], [198, 66], [115, 22], [170, 22]].map(([x, y]) => `<g transform="translate(${x} ${y})"><rect width="50" height="42" rx="3" fill="#C8955A"/><rect x="20" width="10" height="42" fill="#E6C796"/></g>`).join('')}<text x="160" y="198" text-anchor="middle" font-family="Arial" font-size="13" font-weight="700" fill="#fff">SAMPLE PHOTO</text></svg>`);

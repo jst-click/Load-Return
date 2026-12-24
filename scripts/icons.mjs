@@ -1,0 +1,4 @@
+import sharp from 'sharp'; import fs from 'fs';
+const P = JSON.parse(fs.readFileSync('src/data/logo.json')), src = fs.readFileSync('src/ui/Logo.tsx', 'utf8'), g = n => src.match(new RegExp(`const ${n} = '([^']+)'`))[1];
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#FFC820"/><stop offset="1" stop-color="#FF9F0A"/></linearGradient></defs><rect width="512" height="512" fill="#0A1F48"/><g transform="translate(-37 156) scale(.244)"><path d="${g('ARROW')}" fill="url(#g)"/><path d="${g('LINES')}" fill="#FFBE1C"/><path d="${P.truck}" fill="#fff" fill-rule="evenodd"/><path d="${g('LAMP')}" fill="#FF9F0A"/></g></svg>`;
+for (const s of [192, 512]) await sharp(Buffer.from(svg), { density: 200 }).resize(s).png().toFile(`public/icon-${s}.png`);
